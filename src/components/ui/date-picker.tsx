@@ -48,6 +48,10 @@ export function DatePicker({
   const selected = toDate(current)
   const [open, setOpen] = React.useState(false)
 
+  const currentYear = new Date().getFullYear()
+  const startMonth = minDate ?? new Date(currentYear - 100, 0, 1)
+  const endMonth = maxDate ?? new Date(currentYear + 10, 11, 31)
+
   const handleSelect = (date: Date | undefined) => {
     if (!date) return
     const iso = format(date, 'yyyy-MM-dd')
@@ -94,6 +98,8 @@ export function DatePicker({
               return false
             }}
             captionLayout="dropdown"
+            startMonth={startMonth}
+            endMonth={endMonth}
           />
         </PopoverPopup>
       </Popover>
